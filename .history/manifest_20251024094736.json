@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Smart YouTube Modal Launcher",
+  "version": "1.0.0",
+  "description": "Find YouTube videos on the page (in iframes or current URL) and play them in a sleek, resizable modal.",
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [],
+  "host_permissions": []
+}
