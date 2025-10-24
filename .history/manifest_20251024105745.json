@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Smart YouTube Modal Launcher",
+  "version": "1.6.0",
+  "description": "Play videos in an iframe. Right-click an iframe on non-YouTube pages to open in a popup player. Keeps YouTube behavior unchanged.",
+  "permissions": ["contextMenus", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Smart Player" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["player.html", "player.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
